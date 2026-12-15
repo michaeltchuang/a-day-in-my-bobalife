@@ -43,3 +43,35 @@ fun buildVersionString(): String {
     df.timeZone = TimeZone.getTimeZone("PST")
     return df.format(Date())
 }
+
+// ./gradlew -q :app:runYoutube --args="@MichaelTChuang 10"
+tasks.register<JavaExec>("runYoutube") {
+    group = "application"
+    description = "Fetch YouTube videos: --args=\"<channelId|@handle> [count]\" (needs YOUTUBE_API_KEY)"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.michaeltchuang.cron.youtube.YouTubeVideoFetcherKt")
+}
+
+// ./gradlew -q :app:verifyVlog --args="@MichaelTChuang 10"
+tasks.register<JavaExec>("verifyVlog") {
+    group = "application"
+    description = "Check spoken vlog number matches title: --args=\"<channelId|@handle> [count]\""
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.michaeltchuang.cron.youtube.VlogNumberVerifierKt")
+}
+
+// ./gradlew -q :app:verifyVideo --args="MFv88SkHNiI pP7I-RJbylg"
+tasks.register<JavaExec>("verifyVideo") {
+    group = "application"
+    description = "Verify spoken vlog number vs title for video ids/URLs: --args=\"<videoId|url> ...\""
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.michaeltchuang.cron.youtube.VerifyVideoByIdKt")
+}
+
+// ./gradlew -q :app:verifyFile --args="\"/path/to/Vlog 3-680.mp4\""
+tasks.register<JavaExec>("verifyFile") {
+    group = "application"
+    description = "Verify spoken vlog number in local files: --args=\"<file>[=3-680] ...\""
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.michaeltchuang.cron.youtube.VerifyLocalFileKt")
+}
